@@ -17,7 +17,7 @@ export default function HeroSection() {
         src="/images/hero-house.png"
         alt=""
         fill
-        sizes="100vw"
+        sizes="max(100vw, calc((100svh - 5rem) * 1.778))"
         preload
         className="object-cover object-center"
       />
