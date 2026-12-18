@@ -1,7 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
-import useEmblaCarousel from 'embla-carousel-react';
+import useCarousel from '@/components/ui/useCarousel';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { projects, projectsIntro } from '@/data/greystoneData';
 import ImagePlaceholder from '@/components/ui/ImagePlaceholder';
@@ -9,28 +8,8 @@ import { useModal } from '@/context/ModalContext';
 
 export default function ProjectsCarousel() {
   const { openModal } = useModal();
-  const [emblaRef, emblaApi] = useEmblaCarousel({ align: 'start', containScroll: 'trimSnaps' });
-  const [selectedIndex, setSelectedIndex] = useState(0);
-
-  const handleSelect = useCallback(() => {
-    if (emblaApi) setSelectedIndex(emblaApi.selectedScrollSnap());
-  }, [emblaApi]);
-
-  useEffect(() => {
-    if (!emblaApi) return undefined;
-    emblaApi.on('select', handleSelect);
-    emblaApi.on('reInit', handleSelect);
-    return () => {
-      emblaApi.off('select', handleSelect);
-      emblaApi.off('reInit', handleSelect);
-    };
-  }, [emblaApi, handleSelect]);
-
-  const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
-  const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
-
-  const firstVisible = selectedIndex + 1;
-  const lastVisible = Math.min(selectedIndex + 3, projects.length);
+  const { emblaRef, firstVisible, lastVisible, canScrollPrev, canScrollNext, scrollPrev, scrollNext } =
+    useCarousel(projects.length);
 
   return (
     <section id="projects" className="scroll-mt-20 bg-white py-20 lg:py-28">
@@ -51,16 +30,18 @@ export default function ProjectsCarousel() {
               <button
                 type="button"
                 onClick={scrollPrev}
+                disabled={!canScrollPrev}
                 aria-label="Предыдущие проекты"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-stone-300 text-[#163E30] transition-colors hover:border-[#206644] hover:bg-[#C9EBD3]"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-stone-300 text-[#163E30] transition-colors hover:border-[#206644] hover:bg-[#C9EBD3] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:border-stone-300"
               >
                 <ChevronLeft size={19} strokeWidth={1.8} />
               </button>
               <button
                 type="button"
                 onClick={scrollNext}
+                disabled={!canScrollNext}
                 aria-label="Следующие проекты"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-stone-300 text-[#163E30] transition-colors hover:border-[#206644] hover:bg-[#C9EBD3]"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-stone-300 text-[#163E30] transition-colors hover:border-[#206644] hover:bg-[#C9EBD3] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:border-stone-300"
               >
                 <ChevronRight size={19} strokeWidth={1.8} />
               </button>
