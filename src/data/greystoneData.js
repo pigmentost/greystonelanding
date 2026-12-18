@@ -418,27 +418,23 @@ export const reviews = [
 export const team = [
   {
     id: "director",
-    name: "Ильдар Сафин",
+    name: "Имя Фамилия",
     role: "Руководитель компании",
-    imageLabel: "Фото сотрудника #1",
   },
   {
     id: "manager",
-    name: "Алина Никифорова",
+    name: "Имя Фамилия",
     role: "Менеджер проекта",
-    imageLabel: "Фото сотрудника #2",
   },
   {
     id: "designer",
-    name: "Мария Ковалёва",
+    name: "Имя Фамилия",
     role: "Архитектор-проектировщик",
-    imageLabel: "Фото сотрудника #3",
   },
   {
     id: "foreman",
-    name: "Рустам Галимов",
+    name: "Имя Фамилия",
     role: "Прораб",
-    imageLabel: "Фото сотрудника #4",
   },
 ];
 
