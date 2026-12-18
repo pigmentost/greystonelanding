@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
 import { houseAnatomy } from '@/data/greystoneData';
-import ImagePlaceholder from '@/components/ui/ImagePlaceholder';
+import ProjectImage from '@/components/ui/ProjectImage';
 
 function getPopupTransform(x) {
   if (x < 25) return 'translate(0, -100%)';
@@ -27,10 +27,11 @@ export default function HouseAnatomy() {
             'Наведите на точку, чтобы узнать о технологии. На телефоне нажмите на точку.'}
         </p>
 
-        <div className="relative mt-10">
-          <ImagePlaceholder
-            label="Фото дома с узлами конструкции"
-            aspectRatio="aspect-[16/9]"
+        <div className="relative mx-auto mt-10 max-w-[1100px]">
+          <ProjectImage
+            projectId="gs-160"
+            alt="Визуализация дома GS-160 с узлами конструкции"
+            sizes="(min-width: 1180px) 1100px, 100vw"
             className="rounded-3xl"
           />
 
