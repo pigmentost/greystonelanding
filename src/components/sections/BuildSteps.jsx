@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { buildSteps, buildStepsIntro } from '@/data/greystoneData';
-import ImagePlaceholder from '@/components/ui/ImagePlaceholder';
+import Image from 'next/image';
 
 export default function BuildSteps() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -47,17 +47,19 @@ export default function BuildSteps() {
           </ol>
 
           <div>
-            <div key={`image-${activeIndex}`} className="fade-in relative overflow-hidden rounded-3xl">
-              <ImagePlaceholder
-                label={activeStep.imageLabel ?? 'Фото этапа строительства'}
-                aspectRatio="aspect-[16/10]"
-                className="rounded-3xl"
-              />
-              <div
-                className="pointer-events-none absolute inset-0 transition-colors duration-500"
-                style={{ backgroundColor: activeStep.tint ?? 'rgba(32, 102, 68, 0.16)' }}
-                aria-hidden="true"
-              />
+            <div
+              key={`image-${activeIndex}`}
+              className="fade-in relative aspect-[16/10] overflow-hidden rounded-3xl bg-stone-200"
+            >
+              {activeStep.imageSrc && (
+                <Image
+                  src={activeStep.imageSrc}
+                  alt={activeStep.imageLabel}
+                  fill
+                  sizes="(min-width: 1400px) 760px, (min-width: 1024px) 55vw, 100vw"
+                  className="object-cover object-top"
+                />
+              )}
             </div>
 
             <div key={`text-${activeIndex}`} className="fade-in mt-6 rounded-3xl bg-white p-7 shadow-sm">

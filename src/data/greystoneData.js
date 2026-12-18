@@ -326,7 +326,7 @@ export const buildSteps = [
     description:
       "Подбираем или проверяем участок под ваш бюджет и дом. Оцениваем расположение, уклон, размеры и форму, подъезд, инфраструктуру и коммуникации. Проводим геологию, проверяем документы и обременения.",
     imageLabel: "Фото этапа: участок под застройку",
-    tint: "rgba(32, 102, 68, 0.16)",
+    imageSrc: "/images/construction/01-site.webp",
   },
   {
     number: "02",
@@ -334,42 +334,42 @@ export const buildSteps = [
     description:
       "Готовим планировочные решения, подбираем материалы и согласуем проект с вами до начала работ.",
     imageLabel: "Фото этапа: проект дома",
-    tint: "rgba(22, 62, 48, 0.14)",
+    imageSrc: "/images/construction/02-design.webp",
   },
   {
     number: "03",
     title: "Закладываем фундамент и коммуникации",
     description: "Устраиваем плитный фундамент, вводим инженерные сети и дренируем участок.",
     imageLabel: "Фото этапа: фундамент",
-    tint: "rgba(120, 116, 96, 0.18)",
+    imageSrc: "/images/construction/03-foundation.webp",
   },
   {
     number: "04",
     title: "Возводим капитальные стены и перегородки",
     description: "Ведём кирпичную кладку, монтируем перекрытия и внутренние перегородки.",
     imageLabel: "Фото этапа: кладка стен",
-    tint: "rgba(168, 104, 62, 0.16)",
+    imageSrc: "/images/construction/04-brickwork.webp",
   },
   {
     number: "05",
     title: "Устанавливаем кровлю",
     description: "Монтируем стропильную систему, утепление и кровельный материал.",
     imageLabel: "Фото этапа: кровля дома",
-    tint: "rgba(72, 104, 156, 0.16)",
+    imageSrc: "/images/construction/05-roof.webp",
   },
   {
     number: "06",
     title: "Выполняем предчистовую отделку",
     description: "Выводим инженерию, штукатурим стены и подготавливаем помещения к финишной отделке.",
     imageLabel: "Фото этапа: внутренние работы",
-    tint: "rgba(154, 156, 138, 0.18)",
+    imageSrc: "/images/construction/06-interior.webp",
   },
   {
     number: "07",
     title: "Передаём готовый дом и вручаем ключи",
     description: "Проводим финальную проверку, подписываем акты и передаём дом владельцу.",
     imageLabel: "Фото этапа: готовый дом",
-    tint: "rgba(201, 235, 211, 0.35)",
+    imageSrc: "/images/projects/gs-160.webp",
   },
 ];
 
