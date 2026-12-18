@@ -3,7 +3,7 @@
 import useCarousel from '@/components/ui/useCarousel';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { projects, projectsIntro } from '@/data/greystoneData';
-import ImagePlaceholder from '@/components/ui/ImagePlaceholder';
+import ProjectImage from '@/components/ui/ProjectImage';
 import { useModal } from '@/context/ModalContext';
 
 export default function ProjectsCarousel() {
@@ -58,8 +58,10 @@ export default function ProjectsCarousel() {
               >
                 <div className="overflow-hidden rounded-3xl border border-stone-200 bg-white transition-shadow hover:shadow-lg">
                   <div className="relative">
-                    <ImagePlaceholder
-                      label={project.imageLabel}
+                    <ProjectImage
+                      projectId={project.id}
+                      alt={`Визуализация проекта ${project.name}`}
+                      sizes="(min-width: 1400px) 427px, (min-width: 1024px) 32vw, (min-width: 640px) 50vw, 85vw"
                       aspectRatio="aspect-[4/3]"
                       className="rounded-t-3xl"
                     />

@@ -112,7 +112,7 @@ export const projects = [
     bedrooms: "4 спальни",
     price: "от 7 180 000 ₽",
     description:
-      "Двухэтажный проект с четырьмя спальнями, рабочим кабинетом и вторым санузлом на этаже.",
+      "Одноэтажный проект с четырьмя спальнями, рабочим кабинетом и двумя санузлами.",
     imageLabel: "Фото проекта GS-110",
   },
   {
@@ -196,6 +196,7 @@ export const builtHouses = [
     description:
       "Одноэтажный кирпичный дом с просторной кухней-гостиной и тёплой террасой, выходящей в сад.",
     imageLabel: "Фото объекта #1",
+    imageProjectId: "gs-120",
   },
   {
     id: "kazan-162",
@@ -206,6 +207,7 @@ export const builtHouses = [
     description:
       "Двухэтажный дом с четырьмя спальнями, кабинетом и отдельным входом в техническое помещение.",
     imageLabel: "Фото объекта #2",
+    imageProjectId: "gs-160",
   },
   {
     id: "zelenodolsk",
@@ -216,6 +218,7 @@ export const builtHouses = [
     description:
       "Компактный дом для круглогодичного проживания с панорамным остеклением и видом на воду.",
     imageLabel: "Фото объекта #3",
+    imageProjectId: "gs-95",
   },
   {
     id: "vysokaya-gora",
@@ -226,6 +229,7 @@ export const builtHouses = [
     description:
       "Просторный дом с гостевым блоком, гардеробной и большой кухней для семейных праздников.",
     imageLabel: "Фото объекта #4",
+    imageProjectId: "gs-180",
   },
   {
     id: "petzavodskoy",
@@ -236,6 +240,7 @@ export const builtHouses = [
     description:
       "Одноэтажный дом с удобной планировкой, кладовой и встроенным гаражом на один автомобиль.",
     imageLabel: "Фото объекта #5",
+    imageProjectId: "gs-110",
   },
   {
     id: "innopolis",
@@ -246,6 +251,7 @@ export const builtHouses = [
     description:
       "Энергоэффективный двухэтажный дом с тёплым полом, солнечной батареей и современным фасадом.",
     imageLabel: "Фото объекта #6",
+    imageProjectId: "gs-140",
   },
   {
     id: "laishevo",
@@ -256,6 +262,7 @@ export const builtHouses = [
     description:
       "Небольшой дом для дачи и выходных: две спальни, печь и веранда с выходом на участок.",
     imageLabel: "Фото объекта #7",
+    imageProjectId: "gs-81",
   },
   {
     id: "nostria",
@@ -266,6 +273,7 @@ export const builtHouses = [
     description:
       "Дом премиум-класса с пятью спальнями, домашним кинотеатром и террасой на втором этаже.",
     imageLabel: "Фото объекта #8",
+    imageProjectId: "gs-180",
   },
 ];
 

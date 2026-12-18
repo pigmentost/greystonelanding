@@ -4,7 +4,7 @@ import { useState } from 'react';
 import useCarousel from '@/components/ui/useCarousel';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { builtHouses, portfolioIntro } from '@/data/greystoneData';
-import ImagePlaceholder from '@/components/ui/ImagePlaceholder';
+import ProjectImage from '@/components/ui/ProjectImage';
 import { useModal } from '@/context/ModalContext';
 
 const filters = [
@@ -102,13 +102,18 @@ export default function PortfolioSection() {
               >
                 <div className="overflow-hidden rounded-3xl border border-stone-200 bg-white transition-shadow hover:shadow-lg">
                   <div className="relative">
-                    <ImagePlaceholder
-                      label={house.imageLabel}
+                    <ProjectImage
+                      projectId={house.imageProjectId}
+                      alt={`Визуализация аналогичного дома для объекта «${house.title}»`}
+                      sizes="(min-width: 1400px) 650px, (min-width: 640px) 50vw, 85vw"
                       aspectRatio="aspect-[4/3]"
                       className="rounded-t-3xl"
                     />
                     <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#163E30] shadow-sm">
                       {house.floors === 1 ? '1 этаж' : '2 этажа'}
+                    </span>
+                    <span className="absolute bottom-3 right-3 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-stone-700">
+                      Визуализация
                     </span>
                   </div>
 
