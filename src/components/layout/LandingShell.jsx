@@ -2,7 +2,7 @@
 
 import Modal from '@/components/ui/Modal';
 import LeadForm from '@/components/ui/LeadForm';
-import ImagePlaceholder from '@/components/ui/ImagePlaceholder';
+import ProjectImage from '@/components/ui/ProjectImage';
 import { ModalProvider, useModal } from '@/context/ModalContext';
 import { modalContent } from '@/data/greystoneData';
 
@@ -13,8 +13,10 @@ function ModalBody({ modal }) {
     return (
       <>
         <div className="rounded-2xl bg-stone-50 p-4">
-          <ImagePlaceholder
-            label={project.imageLabel}
+          <ProjectImage
+            projectId={project.id}
+            alt={`Визуализация проекта ${project.name}`}
+            sizes="(min-width: 768px) 640px, 85vw"
             aspectRatio="aspect-video"
             className="rounded-xl"
           />

@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import { hero } from '@/data/greystoneData';
 import { useModal } from '@/context/ModalContext';
@@ -12,10 +13,13 @@ export default function HeroSection() {
       id="top"
       className="relative flex min-h-[calc(100svh-5rem)] scroll-mt-20 items-center overflow-hidden bg-[#163E30] text-white"
     >
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/images/hero-house.png')" }}
-        aria-hidden="true"
+      <Image
+        src="/images/hero-house.png"
+        alt=""
+        fill
+        sizes="max(100vw, calc((100svh - 5rem) * 1.778))"
+        preload
+        className="object-cover object-center"
       />
       <div
         className="absolute inset-0 bg-gradient-to-r from-[#0d2a1f]/95 via-[#0d2a1f]/75 to-[#0d2a1f]/25"

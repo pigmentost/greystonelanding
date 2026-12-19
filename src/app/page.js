@@ -7,6 +7,7 @@ import MortgagePlaceholder from '@/components/sections/MortgagePlaceholder';
 import PortfolioSection from '@/components/sections/PortfolioSection';
 import HouseAnatomy from '@/components/sections/HouseAnatomy';
 import BuildSteps from '@/components/sections/BuildSteps';
+import TeamSection from '@/components/sections/TeamSection';
 import ContactsSection from '@/components/sections/ContactsSection';
 
 export default function Home() {
@@ -21,6 +22,7 @@ export default function Home() {
         <PortfolioSection />
         <HouseAnatomy />
         <BuildSteps />
+        <TeamSection />
         <ContactsSection />
       </main>
     </LandingShell>

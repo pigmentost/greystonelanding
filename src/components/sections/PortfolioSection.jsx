@@ -1,10 +1,10 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
-import useEmblaCarousel from 'embla-carousel-react';
+import { useState } from 'react';
+import useCarousel from '@/components/ui/useCarousel';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { builtHouses, portfolioIntro } from '@/data/greystoneData';
-import ImagePlaceholder from '@/components/ui/ImagePlaceholder';
+import ProjectImage from '@/components/ui/ProjectImage';
 import { useModal } from '@/context/ModalContext';
 
 const filters = [
@@ -16,44 +16,13 @@ const filters = [
 export default function PortfolioSection() {
   const { openModal } = useModal();
   const [activeFilter, setActiveFilter] = useState('all');
-  const [selectedIndex, setSelectedIndex] = useState(0);
 
   const houses = builtHouses ?? [];
-  const visibleHouses = houses.filter((house) => {
-    const currentFilter = filters.find((filter) => filter.id === activeFilter);
-    return !currentFilter?.floors || house.floors === currentFilter.floors;
-  });
+  const currentFilter = filters.find((filter) => filter.id === activeFilter);
+  const visibleHouses = houses.filter((house) => !currentFilter?.floors || house.floors === currentFilter.floors);
 
-  const [emblaRef, emblaApi] = useEmblaCarousel({
-    align: 'start',
-    containScroll: 'trimSnaps',
-  });
-
-  const handleSelect = useCallback(() => {
-    if (emblaApi) setSelectedIndex(emblaApi.selectedScrollSnap());
-  }, [emblaApi]);
-
-  useEffect(() => {
-    if (!emblaApi) return;
-    emblaApi.reInit();
-    emblaApi.scrollTo(0);
-  }, [emblaApi, activeFilter]);
-
-  useEffect(() => {
-    if (!emblaApi) return undefined;
-    emblaApi.on('select', handleSelect);
-    emblaApi.on('reInit', handleSelect);
-    return () => {
-      emblaApi.off('select', handleSelect);
-      emblaApi.off('reInit', handleSelect);
-    };
-  }, [emblaApi, handleSelect]);
-
-  const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
-  const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
-
-  const firstVisible = visibleHouses.length ? selectedIndex + 1 : 0;
-  const lastVisible = Math.min(selectedIndex + 2, visibleHouses.length);
+  const { emblaRef, firstVisible, lastVisible, canScrollPrev, canScrollNext, scrollPrev, scrollNext } =
+    useCarousel(visibleHouses.length, activeFilter);
 
   return (
     <section id="built-homes" className="scroll-mt-20 bg-white py-20 lg:py-28">
@@ -105,16 +74,18 @@ export default function PortfolioSection() {
               <button
                 type="button"
                 onClick={scrollPrev}
+                disabled={!canScrollPrev}
                 aria-label="Предыдущие объекты"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-stone-300 text-[#163E30] transition-colors hover:border-[#206644] hover:bg-[#C9EBD3]"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-stone-300 text-[#163E30] transition-colors hover:border-[#206644] hover:bg-[#C9EBD3] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:border-stone-300"
               >
                 <ChevronLeft size={19} strokeWidth={1.8} />
               </button>
               <button
                 type="button"
                 onClick={scrollNext}
+                disabled={!canScrollNext}
                 aria-label="Следующие объекты"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-stone-300 text-[#163E30] transition-colors hover:border-[#206644] hover:bg-[#C9EBD3]"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-stone-300 text-[#163E30] transition-colors hover:border-[#206644] hover:bg-[#C9EBD3] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:border-stone-300"
               >
                 <ChevronRight size={19} strokeWidth={1.8} />
               </button>
@@ -131,13 +102,18 @@ export default function PortfolioSection() {
               >
                 <div className="overflow-hidden rounded-3xl border border-stone-200 bg-white transition-shadow hover:shadow-lg">
                   <div className="relative">
-                    <ImagePlaceholder
-                      label={house.imageLabel}
+                    <ProjectImage
+                      projectId={house.imageProjectId}
+                      alt={`Визуализация аналогичного дома для объекта «${house.title}»`}
+                      sizes="(min-width: 1400px) 650px, (min-width: 640px) 50vw, 85vw"
                       aspectRatio="aspect-[4/3]"
                       className="rounded-t-3xl"
                     />
                     <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#163E30] shadow-sm">
                       {house.floors === 1 ? '1 этаж' : '2 этажа'}
+                    </span>
+                    <span className="absolute bottom-3 right-3 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-stone-700">
+                      Визуализация
                     </span>
                   </div>
 
